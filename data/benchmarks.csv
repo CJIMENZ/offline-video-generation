@@ -1,0 +1,6 @@
+test_id,test,preset,aspect_ratio,width,height,duration_seconds,frames,engine_elapsed_seconds,seed,observation
+"train","Toy train","540p","16:9",1024,576,5.041667,121,503.3,42,"The wooden train looked consistent, but moved right to left instead of left to right."
+"rally-low","Rally car","360p","16:9",640,352,3.041667,73,204.4,1946757267,"Strong drift and spray; a tighter composition than the higher-resolution shot."
+"rally-high","Rally car","540p","16:9",1024,576,3.041667,73,302.2,1946757267,"Different framing despite matching the prompt and seed; the car moved into the distance."
+"dance","Cosplay dance","360p","9:16",352,640,3.041667,73,213.4,1946757267,"Face and outfit looked consistent in sampled frames; the push-in cropped the footwork."
+"drama","Two-speaker drama","360p","9:16",352,640,5.041667,121,328,1946757267,"Two separated audio bursts and mouth activity in the expected order; exact words and tight sync not verified."

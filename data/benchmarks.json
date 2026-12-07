@@ -1,0 +1,74 @@
+{
+  "app": "LTX Desktop 1.3.3",
+  "model": "LTX 2.5 Fast",
+  "hardware": "Apple M4 Max, 64 GB unified memory",
+  "fps": 24,
+  "timing_basis": "elapsed in local lane; excludes queue wait",
+  "observations": [
+    {
+      "test_id": "train",
+      "test": "Toy train",
+      "preset": "540p",
+      "aspect_ratio": "16:9",
+      "width": 1024,
+      "height": 576,
+      "duration_seconds": 5.041667,
+      "frames": 121,
+      "engine_elapsed_seconds": 503.3,
+      "seed": 42,
+      "observation": "The wooden train looked consistent, but moved right to left instead of left to right."
+    },
+    {
+      "test_id": "rally-low",
+      "test": "Rally car",
+      "preset": "360p",
+      "aspect_ratio": "16:9",
+      "width": 640,
+      "height": 352,
+      "duration_seconds": 3.041667,
+      "frames": 73,
+      "engine_elapsed_seconds": 204.4,
+      "seed": 1946757267,
+      "observation": "Strong drift and spray; a tighter composition than the higher-resolution shot."
+    },
+    {
+      "test_id": "rally-high",
+      "test": "Rally car",
+      "preset": "540p",
+      "aspect_ratio": "16:9",
+      "width": 1024,
+      "height": 576,
+      "duration_seconds": 3.041667,
+      "frames": 73,
+      "engine_elapsed_seconds": 302.2,
+      "seed": 1946757267,
+      "observation": "Different framing despite matching the prompt and seed; the car moved into the distance."
+    },
+    {
+      "test_id": "dance",
+      "test": "Cosplay dance",
+      "preset": "360p",
+      "aspect_ratio": "9:16",
+      "width": 352,
+      "height": 640,
+      "duration_seconds": 3.041667,
+      "frames": 73,
+      "engine_elapsed_seconds": 213.4,
+      "seed": 1946757267,
+      "observation": "Face and outfit looked consistent in sampled frames; the push-in cropped the footwork."
+    },
+    {
+      "test_id": "drama",
+      "test": "Two-speaker drama",
+      "preset": "360p",
+      "aspect_ratio": "9:16",
+      "width": 352,
+      "height": 640,
+      "duration_seconds": 5.041667,
+      "frames": 121,
+      "engine_elapsed_seconds": 328,
+      "seed": 1946757267,
+      "observation": "Two separated audio bursts and mouth activity in the expected order; exact words and tight sync not verified."
+    }
+  ]
+}
