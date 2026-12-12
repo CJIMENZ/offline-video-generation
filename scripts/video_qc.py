@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from caption_scan import scan
+from motion_scan import scan as scan_motion
 
 
 def digest(path):
@@ -103,12 +104,15 @@ def check_layout(layout, report, add):
         active.append(record)
 
 
-def inspect(args):
+def inspect(args, *, fingerprint=None):
     path = args.clip.resolve()
     if not path.is_file():
         raise ValueError("The clip is missing or not a local file.")
-    initial = revision(path)
-    sha = digest(path)
+    if fingerprint is None:
+        initial = revision(path)
+        sha = digest(path)
+    else:
+        initial, sha = fingerprint
     media = probe(path)
     duration = media["durationMs"]
     report = {
@@ -149,8 +153,12 @@ def inspect(args):
             add(kind, round(first * 1000), round(last * 1000),
                 "Audio below -48 dB for at least one second.",
                 "Confirm the quiet interval is intentional.")
-    if args.scan_captions:
-        if media["width"] >= media["height"]:
+    if getattr(args, "scan_motion", False):
+        scan_motion(command, duration, add)
+        report["checks"]["motion"] = True
+    portrait = media["width"] < media["height"]
+    if args.scan_captions and (portrait or not getattr(args, "skip_nonportrait_captions", False)):
+        if not portrait:
             raise ValueError("Pixel caption scanning is for portrait cuts only.")
         for start, end, row in scan(command, duration):
             add("caption_occlusion_candidate", start, end,
@@ -171,6 +179,7 @@ def main():
     parser.add_argument("clip", type=Path)
     parser.add_argument("--require-audio", action="store_true", help="Fail if the cut has no audio stream")
     parser.add_argument("--scan-captions", action="store_true", help="Sample portrait captions at 4 fps")
+    parser.add_argument("--scan-motion", action="store_true", help="Review possible flashes and holds")
     parser.add_argument("--layout", type=Path, help="Check renderer-supplied caption box JSON")
     try:
         report = inspect(parser.parse_args())
